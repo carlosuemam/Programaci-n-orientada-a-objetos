@@ -1,0 +1,85 @@
+using System;
+
+class ProgramaConversionTemperaturas
+{
+    static void Main()
+    {
+        bool continuar = true;
+
+        while (continuar)
+        {
+            Console.Clear();
+            Console.WriteLine("=== CONVERSOR DE TEMPERATURAS ===");
+            Console.WriteLine("1. Celsius a Fahrenheit");
+            Console.WriteLine("2. Fahrenheit a Celsius");
+            Console.WriteLine("3. Celsius a Kelvin");
+            Console.Write("Seleccione una opción (1-3): ");
+            
+            string opcion = Console.ReadLine();
+            double temperatura, resultado = 0;
+            bool opcionValida = true;
+
+            switch (opcion)
+            {
+                case "1":
+                    Console.Write("Ingrese la temperatura en Celsius: ");
+                    temperatura = Convert.ToDouble(Console.ReadLine());
+                    resultado = CelsiusAFahrenheit(temperatura);
+                    Console.WriteLine($"Resultado: {resultado:F2} °F");
+                    break;
+
+                case "2":
+                    Console.Write("Ingrese la temperatura en Fahrenheit: ");
+                    temperatura = Convert.ToDouble(Console.ReadLine());
+                    resultado = FahrenheitACelsius(temperatura);
+                    Console.WriteLine($"Resultado: {resultado:F2} °C");
+                    break;
+
+                case "3":
+                    Console.Write("Ingrese la temperatura en Celsius: ");
+                    temperatura = Convert.ToDouble(Console.ReadLine());
+                    resultado = CelsiusAKelvin(temperatura);
+                    Console.WriteLine($"Resultado: {resultado:F2} K");
+                    break;
+
+                default:
+                    Console.WriteLine("Opción no válida.");
+                    opcionValida = false;
+                    break;
+            }
+
+            if (opcionValida)
+            {
+                Console.Write("\n¿Desea realizar otra conversión? (s/n): ");
+                string respuesta = Console.ReadLine().ToLower();
+                if (respuesta != "s")
+                {
+                    continuar = false;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Presione una tecla para intentar nuevamente...");
+                Console.ReadKey();
+            }
+        }
+
+        Console.WriteLine("\nGracias por usar el conversor de temperaturas. ¡Hasta luego!");
+    }
+
+    // Funciones de conversión
+    static double CelsiusAFahrenheit(double celsius)
+    {
+        return (celsius * 9 / 5) + 32;
+    }
+
+    static double FahrenheitACelsius(double fahrenheit)
+    {
+        return (fahrenheit - 32) * 5 / 9;
+    }
+
+    static double CelsiusAKelvin(double celsius)
+    {
+        return celsius + 273.15;
+    }
+}
