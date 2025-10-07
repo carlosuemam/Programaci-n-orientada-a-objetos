@@ -1,0 +1,55 @@
+using System;
+
+class ProgramaCalificaciones
+{
+    static void Main()
+    {
+        // Solicitar el nombre del estudiante
+        Console.Write("Ingrese el nombre del estudiante: ");
+        string nombre = Console.ReadLine();
+
+        // Solicitar las tres calificaciones
+        double[] calificaciones = new double[3];
+        for (int i = 0; i < 3; i++)
+        {
+            calificaciones[i] = PedirCalificacion(i + 1);
+        }
+
+        // Calcular el promedio
+        double promedio = CalcularPromedio(calificaciones[0], calificaciones[1], calificaciones[2]);
+
+        // Determinar si aprueba o reprueba
+        string resultado = DeterminarResultado(promedio);
+
+        // Mostrar resultados
+        Console.WriteLine("\n--- RESULTADO FINAL ---");
+        Console.WriteLine($"Nombre del estudiante: {nombre}");
+        Console.WriteLine($"Calificaciones: {calificaciones[0]}, {calificaciones[1]}, {calificaciones[2]}");
+        Console.WriteLine($"Promedio final: {promedio:F2}");
+        Console.WriteLine($"Estado: {resultado}");
+    }
+
+    // Función para pedir una calificación y validarla
+    static double PedirCalificacion(int numero)
+    {
+        double nota;
+        do
+        {
+            Console.Write($"Ingrese la calificación {numero} (0 - 10): ");
+        } while (!double.TryParse(Console.ReadLine(), out nota) || nota < 0 || nota > 10);
+
+        return nota;
+    }
+
+    // Función para calcular el promedio
+    static double CalcularPromedio(double n1, double n2, double n3)
+    {
+        return (n1 + n2 + n3) / 3;
+    }
+
+    // Función para determinar si aprueba o reprueba
+    static string DeterminarResultado(double promedio)
+    {
+        return promedio >= 7 ? "APROBADO" : "REPROBADO";
+    }
+}
